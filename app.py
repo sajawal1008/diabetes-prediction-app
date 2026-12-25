@@ -13,7 +13,10 @@ st.warning("Educational use only. Not a medical diagnosis.")
 @st.cache_resource
 def load_models():
     lr = joblib.load("logistic_regression_model.joblib")
-    rf = joblib.load("random_forest_model.joblib")
+    import gzip
+
+    with gzip.open("random_forest_model.joblib.gz", "rb") as f:
+    rf = joblib.load(f)
     return lr, rf
 
 lr_model, rf_model = load_models()
