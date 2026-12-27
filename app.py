@@ -54,8 +54,32 @@ if st.button("Predict"):
         "blood_glucose_level": glucose
     }])
 
-    model = rf_model if choice == "Random Forest" else lr_model
-    result = model.predict(data)[0]
+    
+model = rf_model if choice == "Random Forest" else lr_model
+
+result = model.predict(data)[0]
+
+# Calculate diabetes probability
+probability = model.predict_proba(data)[0][1] * 100
+
+# Display prediction
+if result == 1:
+    st.error("Model prediction: Positive")
+else:
+    st.success("Model prediction: Negative")
+
+# Display probability percentage
+st.subheader("Diabetes Prediction Probability")
+
+st.metric(
+    label="Estimated Diabetes Probability",
+    value=f"{probability:.2f}%"
+)
+
+st.progress(int(round(probability)))
+
+st.caption("This is a model-estimated probability, not a medical diagnosis.")
+
 
     if result == 1:
         st.error("Model prediction: Positive")
