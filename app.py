@@ -1,4 +1,4 @@
-
+import os
 import gradio as gr
 import pandas as pd
 import joblib
@@ -107,4 +107,9 @@ with gr.Blocks(theme=gr.themes.Soft()) as demo:
         outputs=[prediction, probability]
     )
 
-demo.launch()
+port = int(os.environ.get("PORT", 10000))
+
+demo.launch(
+    server_name="0.0.0.0",
+    server_port=port
+)
